@@ -3,121 +3,286 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>هدية خاصة</title>
+  <title>AngelBaby Gift</title>
   <style>
     :root {
-      --bg1: #160c18;
-      --bg2: #2d142c;
-      --card: rgba(255, 255, 255, 0.08);
-      --border: rgba(255, 255, 255, 0.18);
-      --text: #fff7fb;
-      --muted: #e6c6d8;
-      --accent: #ff5d8f;
-      --accent2: #ff9ebb;
+      --bg: #121318;
+      --card: rgba(31, 33, 43, 0.94);
+      --rose: #e38ca3;
+      --rose-soft: rgba(227, 140, 163, 0.22);
+      --text: #f8f7fa;
+      --muted: #b4b2c2;
+      --border: rgba(255, 255, 255, 0.1);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
-
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
+      margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+      background:
+        radial-gradient(circle at top, rgba(227, 140, 163, 0.16), transparent 45%),
+        var(--bg);
       color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
       padding: 20px;
     }
+    .screen { display: none; width: 100%; max-width: 440px; text-align: center; }
+    .active { display: block; animation: fadeIn 0.35s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .env-wrap { cursor: pointer; user-select: none; }
+    .env {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(160deg, #252733, #1b1c25);
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .seal {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: var(--rose);
+      color: #171419;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      box-shadow: 0 0 34px rgba(227, 140, 163, 0.65);
+    }
+    .hint { margin-top: 18px; color: var(--muted); font-size: 15px; }
 
     .box {
-      width: 100%;
-      max-width: 520px;
       background: var(--card);
       border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
       border-radius: 24px;
-      padding: 28px 22px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-      text-align: center;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
     }
+    h2, h3 { margin: 0 0 10px; font-weight: 700; }
+    p.sub { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
 
-    .screen {
-      display: none;
-      animation: fadeIn 0.45s ease;
-    }
-
-    .screen.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .envelope {
-      width: 150px;
-      height: 105px;
-      margin: 14px auto 24px;
-      background: linear-gradient(135deg, var(--accent), #c93b6b);
-      border-radius: 14px;
-      position: relative;
-      cursor: pointer;
-      box-shadow: 0 14px 30px rgba(255, 93, 143, 0.35);
-      transition: transform 0.25s ease;
-    }
-
-    .envelope:hover {
-      transform: scale(1.04);
-    }
-
-    .envelope::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
-      background: rgba(0, 0, 0, 0.14);
-      border-radius: 14px;
-    }
-
-    .heart {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -45%);
-      font-size: 34px;
-    }
-
-    h1 {
-      font-size: 1.5rem;
-      margin-bottom: 10px;
-    }
-
-    p.sub {
-      color: var(--muted);
-      font-size: 0.98rem;
-      line-height: 1.7;
-      margin-bottom: 20px;
-    }
-
-    input[type="password"] {
+    input, textarea {
       width: 100%;
-      padding: 14px 16px;
       border-radius: 14px;
       border: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.25);
+      background: #14151c;
       color: var(--text);
-      font-size: 1rem;
-      text-align: center;
+      padding: 13px 14px;
+      font-size: 15px;
       outline: none;
-      margin-bottom: 12px;
+    }
+    input:focus, textarea:focus { border-color: var(--rose); }
+    input { text-align: center; margin: 12px 0; }
+    textarea { min-height: 150px; line-height: 1.85; resize: vertical; margin-top: 10px; }
+
+    button {
+      width: 100%;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--rose);
+      color: #171419;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .err { color: #fda4af; font-size: 13px; min-height: 20px; margin-top: 4px; }
+
+    .letter-view {
+      background: var(--rose-soft);
+      border: 1px solid rgba(227, 140, 163, 0.3);
+      border-radius: 18px;
+      padding: 18px;
+      line-height: 1.95;
+      font-size: 16px;
+      white-space: pre-line;
+      margin: 14px 0 18px;
+      text-align: right;
+    }
+    .photo-stage {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #14151c;
+      border: 1px solid var(--border);
+      min-height: 260px;
+      display: grid;
+      place-items: center;
+    }
+    .photo-stage img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+    .counter { margin-top: 8px; color: var(--muted); font-size: 13px; }
+    .row { display: flex; gap: 10px; margin-top: 10px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--rose-soft);
+      color: #ffd6e0;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .editor-panel { display: none; margin-top: 14px; text-align: right; }
+    .editor-panel.open { display: block; }
+  </style>
+</head>
+<body>
+
+  <div id="s-env" class="screen active">
+    <div class="env-wrap" onclick="go('s-lock')">
+      <div class="env">
+        <div class="seal">♥</div>
+      </div>
+      <div class="hint">Tap to open</div>
+    </div>
+  </div>
+
+  <div id="s-lock" class="screen">
+    <div class="box">
+      <div class="badge">Private Gift</div>
+      <h3>أدخل المودباس</h3>
+      <p class="sub">الهدية مقفولة بكلمة السر الخاصة بيكم</p>
+      <input id="pass" type="password" placeholder="المودباس..." onkeydown="if(event.key==='Enter') unlock()" />
+      <button onclick="unlock()">فتح الهدية</button>
+      <div id="err" class="err"></div>
+    </div>
+  </div>
+
+  <div id="s-letter" class="screen">
+    <div class="box">
+      <div class="badge">For You</div>
+      <h2>رسالة ليك</h2>
+      <div id="letter-display" class="letter-view"></div>
+      <button onclick="go('s-photos')">Tap — شوف تصاورنا</button>
+      <div class="row">
+        <button class="secondary" onclick="toggleEditor()">تعديل الرسالة</button>
+      </div>
+      <div id="editor-panel" class="editor-panel">
+        <textarea id="letter-input"></textarea>
+        <div class="row">
+          <button onclick="saveLetter()">حفظ الرسالة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="s-photos" class="screen">
+    <div class="box">
+      <div class="badge">Memories</div>
+      <h3>تصاورنا مع بعض</h3>
+      <div class="photo-stage" id="photo-stage"></div>
+      <div class="counter" id="photo-counter"></div>
+      <div class="row">
+        <button class="secondary" onclick="prevPhoto()">السابقة</button>
+        <button onclick="nextPhoto()">التالية</button>
+      </div>
+      <div class="row">
+        <label style="width:100%;">
+          <input id="photo-picker" type="file" accept="image/*" multiple style="display:none;" onchange="addPhotos(event)" />
+          <span style="display:block;padding:12px;border-radius:14px;background:rgba(227,140,163,0.18);border:1px dashed var(--rose);color:#ffd6e0;font-weight:700;cursor:pointer;">
+            + معاينة صور إضافية من الجهاز
+          </span>
+        </label>
+      </div>
+      <div class="row">
+        <button class="secondary" onclick="go('s-letter')">الرجوع للرسالة</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SECRET = "angelbaby20";
+    const DEFAULT_LETTER = `حبيبي،\nكل لحظة معاك راهي أحلى ذكرى في حياتي.\nشكراً على وجودك وعلى كل ضحكة وتفصيل صغير يخليني نحس بالأمان.`;
+
+    const DEFAULT_PHOTOS = [
+      "IMG-20261005-WA0098.jpg",
+      "IMG-20261231-WA0227.jpg",
+      "Snapchat-901184768.jpg"
+    ];
+
+    let photos = [...DEFAULT_PHOTOS];
+    let idx = 0;
+
+    function loadLetter() {
+      const saved = localStorage.getItem("gift_letter_v1") || DEFAULT_LETTER;
+      document.getElementById("letter-display").textContent = saved;
+      document.getElementById("letter-input").value = saved;
     }
 
-    input[type="password"]:focus {
-      border-color: var(--accent2);
-    
+    function toggleEditor() {
+      document.getElementById("editor-panel").classList.toggle("open");
+    }
+
+    function saveLetter() {
+      const val = document.getElementById("letter-input").value.trim();
+      if (!val) return;
+      localStorage.setItem("gift_letter_v1", val);
+      document.getElementById("letter-display").textContent = val;
+      document.getElementById("editor-panel").classList.remove("open");
+    }
+
+    function go(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      if (id === "s-photos") renderPhoto();
+    }
+
+    function unlock() {
+      const val = document.getElementById("pass").value.trim();
+      if (val === SECRET) {
+        go("s-letter");
+      } else {
+        document.getElementById("err").textContent = "المودباس غالط، عاود جرب.";
+      }
+    }
+
+    function addPhotos(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const urls = files.map(f => URL.createObjectURL(f));
+      photos = photos.concat(urls);
+      idx = photos.length - urls.length;
+      renderPhoto();
+    }
+
+    function renderPhoto() {
+      const stage = document.getElementById("photo-stage");
+      const counter = document.getElementById("photo-counter");
+      if (!photos.length) {
+        stage.innerHTML = '<div style="padding:24px;color:#b4b2c2;">ما كانش صور.</div>';
+        counter.textContent = "";
+        return;
+      }
+      stage.innerHTML = `<img src="${photos[idx]}" alt="Memory ${idx + 1}" onerror="this.outerHTML='<div style=padding:24px;color:#fda4af>الصورة ${photos[idx]} ما لقاتهاش؛ تأكد من اسمها أو رفعها مع index.html</div>'" />`;
+      counter.textContent = `${idx + 1} / ${photos.length}`;
+    }
+
+    function nextPhoto() {
+      if (!photos.length) return;
+      idx = (idx + 1) % photos.length;
+      renderPhoto();
+    }
+
+    function prevPhoto() {
+      if (!photos.length) return;
+      idx = (idx - 1 + photos.length) % photos.length;
+      renderPhoto();
+    }
+
+    loadLetter();
+  </script>
+</body>
+</html>
